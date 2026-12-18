@@ -1,0 +1,138 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123f4a">
+<title>muse-prompts — Prompts prontos para o seu agente trabalhar por você</title>
+<meta name="description" content="Biblioteca gratuita de prompts prontos para copiar e colar no seu Muse: memória protegida, rotinas, segurança, notícias e alertas de preço.">
+<link rel="canonical" href="https://brunoflma.github.io/muse-prompts/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="muse-prompts">
+<meta property="og:title" content="muse-prompts — prompts prontos para o seu Muse">
+<meta property="og:description" content="Copie um prompt, cole no seu Muse e ele monta a rotina para você. Sem instalar nada.">
+<meta property="og:url" content="https://brunoflma.github.io/muse-prompts/">
+<meta property="og:image" content="https://brunoflma.github.io/muse-prompts/cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--petroleo:#123f4a;--petroleo-escuro:#0d2f38;--creme:#faf5ec;--papel:#fffdf8;--tinta:#1c2b2e;--suave:#5d6d6a;--linha:#e2d9c6;--ambar:#c98a3d}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.container{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:22px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marca{font-weight:800;color:var(--petroleo);text-decoration:none;font-size:1.05rem}
+.nav-avaliar{display:inline-block;padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--petroleo);color:var(--petroleo);font-size:.95rem}
+.nav-avaliar:hover{background:var(--petroleo);color:#fff}
+.capa{width:100%;height:auto;display:block;border-radius:24px;margin:14px 0 8px}
+h1{font-size:2.1rem;line-height:1.2;margin:26px 0 10px}h1 em{color:var(--petroleo);font-style:normal}
+.lead{font-size:1.13rem;color:var(--suave);margin:0 0 22px}
+.aviso-senha{background:var(--papel);border:1px solid var(--linha);border-left:5px solid var(--ambar);border-radius:14px;padding:14px 18px;margin:22px 0}
+.busca{width:100%;padding:13px 18px;border-radius:999px;border:2px solid var(--linha);font-size:1rem;background:var(--papel);color:var(--tinta)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.filtro{padding:8px 16px;border-radius:999px;border:2px solid var(--petroleo);background:transparent;color:var(--petroleo);font-weight:700;cursor:pointer;font-size:.92rem}
+.filtro.ativo{background:var(--petroleo);color:#fff}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;border-top:1px solid var(--linha);margin-top:18px}
+.cartao{padding:20px 18px 20px 0;border-bottom:1px solid var(--linha)}
+.cat{color:var(--ambar);font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.cartao h3{margin:6px 0 8px;font-size:1.1rem;line-height:1.35}
+.cartao p{margin:0 0 14px;color:var(--suave)}
+.prompt{white-space:pre-wrap;background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;font:inherit;font-size:.95rem;margin:0 0 14px}
+.acoes{display:flex;gap:10px}
+.btn{padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem;border:2px solid var(--petroleo)}
+.btn.principal{background:var(--petroleo);color:#fff}.btn.principal:hover{background:var(--petroleo-escuro)}
+.btn.quieto{background:transparent;color:var(--petroleo)}
+section{margin:44px 0}h2{font-size:1.5rem;margin:0 0 14px}
+ol.passos{padding-left:1.3em;font-size:1.05rem}ol.passos li{margin-bottom:12px}
+footer{border-top:1px solid var(--linha);padding:26px 0 40px;color:var(--suave);font-size:.95rem}
+footer a{color:var(--petroleo)}
+@media (max-width:560px){h1{font-size:1.65rem}.capa{border-radius:16px}}
+</style></head><body><div class="container">
+<header><a class="marca" href="#">muse-prompts</a>
+<nav aria-label="Navegação principal"><a class="nav-avaliar" href="https://github.com/brunoflma/muse-prompts" target="_blank" rel="noopener noreferrer">☆ Avaliar no GitHub ↗</a></nav></header>
+<img class="capa" src="cover.webp" width="1600" height="600" alt="muse-prompts — Prompts prontos para o seu agente trabalhar por você">
+<h1>Prompts prontos para o seu Muse <em>trabalhar por você</em>.</h1>
+<p class="lead">Uma biblioteca gratuita de prompts que já funcionam no dia a dia: proteger a memória do agente, montar rotinas, vigiar segurança, resumir e-mails e avisar quando o preço cair. Escolha um, copie, cole no seu Muse. Sem instalar nada, sem saber programar.</p>
+<div class="aviso-senha"><strong>Nunca mande senha pelo chat.</strong> Nem para o seu Muse, nem para ninguém. Se algo pedir sua senha numa conversa, pare.</div>
+<input class="busca" id="busca" type="search" placeholder="Buscar prompts" aria-label="Buscar prompts">
+<div class="filtros" role="group" aria-label="Filtrar por categoria"><button type="button" class="filtro ativo" data-f="Todos">Todos</button><button type="button" class="filtro" data-f="Memória e proteção">Memória e proteção</button><button type="button" class="filtro" data-f="Trabalho e código">Trabalho e código</button><button type="button" class="filtro" data-f="Rotina e informação">Rotina e informação</button><button type="button" class="filtro" data-f="Compras e viagens">Compras e viagens</button></div>
+<div class="grade" id="grade"><article class="cartao" data-cat="Memória e proteção" data-busca="proteção completa: backup, memória e limpeza diária memória e proteção o prompt do musebackup: seu agente monta backup diário de si mesmo, base de conhecimento e rotina contra se perder e degradar.">
+<span class="cat">Memória e proteção</span><h3>1. Proteção completa: backup, memória e limpeza diária</h3><p>O prompt do musebackup: seu agente monta backup diário de si mesmo, base de conhecimento e rotina contra se perder e degradar.</p>
+<pre class="prompt" id="p1" hidden>Leia https://github.com/brunoflma/musebackup e monte essa proteção para mim, seguindo o prompt completo que está lá. Me confirme em linguagem simples quando estiver pronto e provado.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(1,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(1,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Memória e proteção" data-busca="base de conhecimento das lições aprendidas memória e proteção uma pasta com as lições que seu agente aprende com você, para não repetir o mesmo erro.">
+<span class="cat">Memória e proteção</span><h3>2. Base de conhecimento das lições aprendidas</h3><p>Uma pasta com as lições que seu agente aprende com você, para não repetir o mesmo erro.</p>
+<pre class="prompt" id="p2" hidden>Crie para você uma base de conhecimento: uma pasta com um índice e páginas curtas, uma por lição aprendida comigo, no formato Sintoma / Causa-raiz / Correção / Como reconhecer / Prova. Nada de diário nem de estado passageiro, só lição reutilizável, sem segredos. Semeie com as lições que você já aprendeu comigo até hoje, poucas e boas. Inclua essa base no seu backup diário e, daqui em diante, alimente-a quando um trabalho ensinar algo que sirva da próxima vez. Me confirme onde ela mora e quantas páginas já tem.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(2,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(2,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Memória e proteção" data-busca="higiene diária da memória memória e proteção todo dia, seu agente procura fato velho ou contraditório na memória e corrige antes de agir errado.">
+<span class="cat">Memória e proteção</span><h3>3. Higiene diária da memória</h3><p>Todo dia, seu agente procura fato velho ou contraditório na memória e corrige antes de agir errado.</p>
+<pre class="prompt" id="p3" hidden>Crie uma rotina diária de higiene da sua memória, rodando de madrugada, logo depois do seu backup. Procure fato vencido, contradição entre o que você guardou e o que vale hoje, e registro velho que possa te fazer agir errado. Correção factual óbvia você aplica sozinho, com cópia de segurança antes e registro do que mudou. Decisão minha, preferência minha e regra que eu defini você nunca muda sozinho: vira proposta para eu aprovar. Nada meu é apagado sem eu aprovar. Sem achado, silêncio total. Me confirme a que horas roda e quando é a primeira.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(3,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(3,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Memória e proteção" data-busca="auditoria semanal da memória memória e proteção uma vez por semana, revisão profunda e somente leitura do que seu agente guardou sobre você.">
+<span class="cat">Memória e proteção</span><h3>4. Auditoria semanal da memória</h3><p>Uma vez por semana, revisão profunda e somente leitura do que seu agente guardou sobre você.</p>
+<pre class="prompt" id="p4" hidden>Crie uma auditoria semanal da sua memória, somente leitura, num dia e hora combinados comigo. Confira duplicações, contradições, fatos vencidos e qualquer coisa que possa te fazer agir errado. Não corrija nada sozinho nessa auditoria: me traga os achados em linguagem simples, agrupados por importância, com proposta de correção em fases para eu aprovar. Se estiver tudo limpo, me diga em uma linha.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(4,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(4,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Trabalho e código" data-busca="rotina de segurança das dependências trabalho e código seu agente vigia alertas de segurança dos seus projetos e resolve o simples sozinho.">
+<span class="cat">Trabalho e código</span><h3>5. Rotina de segurança das dependências</h3><p>Seu agente vigia alertas de segurança dos seus projetos e resolve o simples sozinho.</p>
+<pre class="prompt" id="p5" hidden>Assuma a rotina de segurança dos meus projetos: confira todo dia os alertas de dependências e de segredos vazados nas ferramentas que eu já uso. Atualização pequena e segura, com testes verdes, você aplica sozinho e me conta depois em uma linha. Atualização grande, mudança de comportamento ou qualquer decisão volta para mim com pergunta fechada e opções. Segredo que vazar em qualquer lugar: me avise na hora para revogarmos antes de usar, e nunca repita o segredo no chat. Sem novidade, silêncio.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(5,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(5,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Trabalho e código" data-busca="perfil do github sempre atualizado trabalho e código seu agente mantém a página do seu github em dia: projetos, estatísticas e cards no padrão.">
+<span class="cat">Trabalho e código</span><h3>6. Perfil do GitHub sempre atualizado</h3><p>Seu agente mantém a página do seu GitHub em dia: projetos, estatísticas e cards no padrão.</p>
+<pre class="prompt" id="p6" hidden>Assuma a atualização diária do meu perfil no GitHub. Confira se os projetos públicos, as estatísticas e os cards estão refletindo a realidade: projeto novo entra com card no mesmo padrão visual dos outros, projeto arquivado sai, número velho se corrige. Não redesenhe nada sem eu pedir e não mude texto público sem meu aval. Se a rotina automática falhar, me avise no mesmo dia. Em sucesso, silêncio.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(6,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(6,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Trabalho e código" data-busca="revisão dos meus prompts e rotinas trabalho e código seu agente revisa os prompts e tarefas programadas que você usa e propõe enxugar.">
+<span class="cat">Trabalho e código</span><h3>7. Revisão dos meus prompts e rotinas</h3><p>Seu agente revisa os prompts e tarefas programadas que você usa e propõe enxugar.</p>
+<pre class="prompt" id="p7" hidden>Revise os prompts e as tarefas programadas que eu uso com você. Para cada um, me diga em linguagem simples: o que ele faz, com que frequência roda, se ainda faz sentido e se duplica outro. Proponha manter, juntar, espaçar ou aposentar, com o motivo. Não apague nem mude nada sem eu aprovar. Comece me perguntando quais prompts e rotinas você deve olhar, se não tiver essa lista.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(7,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(7,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Trabalho e código" data-busca="organização de arquivos sem bagunça trabalho e código seu agente propõe uma arrumação dos seus arquivos e só move o que você aprovar.">
+<span class="cat">Trabalho e código</span><h3>8. Organização de arquivos sem bagunça</h3><p>Seu agente propõe uma arrumação dos seus arquivos e só move o que você aprovar.</p>
+<pre class="prompt" id="p8" hidden>Olhe a pasta que eu te indicar e proponha uma organização simples: o que é documento meu, o que é trabalho seu, o que é temporário e o que parece duplicado. Me mostre a proposta antes de mover qualquer coisa, com nome e destino de cada arquivo. Nada é apagado sem eu aprovar item a item, e arquivo que eu te entreguei para guardar não se move sem eu pedir. Depois de aprovado, execute e me confirme com a lista do que mudou de lugar.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(8,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(8,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Rotina e informação" data-busca="painel de notícias em cinco minutos rotina e informação um resumo curto dos assuntos que importam para você, sem ruído.">
+<span class="cat">Rotina e informação</span><h3>9. Painel de notícias em cinco minutos</h3><p>Um resumo curto dos assuntos que importam para você, sem ruído.</p>
+<pre class="prompt" id="p9" hidden>Monte para mim um painel de notícias para ler em cinco minutos, nos dias e hora que combinarmos. Primeiro me pergunte quais assuntos, empresas e pessoas eu acompanho e o que eu não quero ver. Traga só o que é novo desde a última edição, com a fonte de cada item e uma linha dizendo por que aquilo importa para mim. Sem repetir o que já saiu, sem encher linguiça: se não houver nada relevante, me diga em uma linha.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(9,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(9,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Rotina e informação" data-busca="radar de novidades da sua área rotina e informação seu agente acompanha as fontes que você segue e separa o que merece atenção.">
+<span class="cat">Rotina e informação</span><h3>10. Radar de novidades da sua área</h3><p>Seu agente acompanha as fontes que você segue e separa o que merece atenção.</p>
+<pre class="prompt" id="p10" hidden>Crie um radar de novidades para mim: acompanhe as contas, listas e fontes que eu já sigo (nunca o feed genérico de recomendações) e me traga, nos horários combinados, só o que for novo e útil para os meus projetos. Para cada item: o que é, a fonte original conferida e uma recomendação curta do que fazer com aquilo. Nada de comprar, contratar ou instalar a partir do radar sem eu aprovar. Sem achado útil, silêncio.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(10,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(10,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Rotina e informação" data-busca="resumo de e-mails e newsletters rotina e informação sua caixa de entrada resumida pelo que exige ação, com o resto arquivado em silêncio.">
+<span class="cat">Rotina e informação</span><h3>11. Resumo de e-mails e newsletters</h3><p>Sua caixa de entrada resumida pelo que exige ação, com o resto arquivado em silêncio.</p>
+<pre class="prompt" id="p11" hidden>Faça a curadoria da minha caixa de e-mail nos dias e hora combinados. Separe em três grupos: exige ação minha, vale ler, e ruído. Para o primeiro grupo, me diga quem mandou, o que pede e até quando. Para o segundo, uma linha por item dizendo por que vale. Newsletter que eu nunca abro, proponha cancelar, mas só cancele com meu aval. Nunca responda e-mail em meu nome sem eu aprovar o texto exato.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(11,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(11,this)">Copiar</button></div></article>
+<article class="cartao" data-cat="Compras e viagens" data-busca="alerta de preço: avise quando cair compras e viagens seu agente vigia o preço de um produto ou passagem e avisa quando chegar no seu alvo.">
+<span class="cat">Compras e viagens</span><h3>12. Alerta de preço: avise quando cair</h3><p>Seu agente vigia o preço de um produto ou passagem e avisa quando chegar no seu alvo.</p>
+<pre class="prompt" id="p12" hidden>Vigie o preço disto para mim: vou te mandar o link e o valor que eu quero pagar. Confira com a frequência que combinarmos, sempre na página onde dá para comprar de verdade, incluindo todas as variantes e o custo final com frete ou taxas. Me avise só quando chegar no meu alvo ou cair de forma relevante, com o link e o preço conferido na hora. Não compre nada sem eu aprovar na hora.</pre>
+<div class="acoes"><button type="button" class="btn quieto" onclick="alternar(12,this)">Expandir</button>
+<button type="button" class="btn principal" onclick="copiar(12,this)">Copiar</button></div></article>
+</div>
+<p id="vazio" hidden>Nenhum prompt encontrado. Tente outra palavra ou categoria.</p>
+<section aria-labelledby="como-usar"><h2 id="como-usar">Como usar</h2>
+<ol class="passos">
+<li>Escolha um prompt e toque em <strong>Copiar</strong> (ou <strong>Expandir</strong> para ler antes).</li>
+<li>Cole no seu Muse e envie. Ele faz as perguntas que faltarem antes de executar.</li>
+<li>Confira o que ele entendeu e quais acessos ele precisa antes de autorizar qualquer ação.</li>
+<li>Depois da primeira vez, peça ajustes e transforme o que funcionou em rotina.</li>
+</ol>
+<p>Comece por um prompt simples, de resultado fácil de conferir. Alguns prompts dependem de acesso a contas e serviços que você já usa; confira as permissões e nunca compartilhe senha pelo chat.</p></section>
+<footer>muse-prompts é um projeto aberto. Se for útil, deixe uma estrela no <a href="https://github.com/brunoflma/muse-prompts">GitHub</a> para salvá-lo e demonstrar apoio.</footer>
+</div>
+<script>
+function alternar(i,btn){const p=document.getElementById('p'+i);p.hidden=!p.hidden;btn.textContent=p.hidden?'Expandir':'Recolher';}
+async function copiar(i,btn){const texto=document.getElementById('p'+i).textContent;
+try{await navigator.clipboard.writeText(texto);}catch(e){const t=document.createElement('textarea');t.value=texto;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+const antes=btn.textContent;btn.textContent='Copiado. Cole no seu Muse';setTimeout(()=>btn.textContent=antes,2500);}
+let categoria='Todos';
+function aplicar(){const q=document.getElementById('busca').value.toLowerCase().trim();let vis=0;
+document.querySelectorAll('.cartao').forEach(c=>{const ok=(categoria==='Todos'||c.dataset.cat===categoria)&&(!q||c.dataset.busca.includes(q));c.hidden=!ok;if(ok)vis++;});
+document.getElementById('vazio').hidden=vis>0;}
+document.getElementById('busca').addEventListener('input',aplicar);
+document.querySelectorAll('.filtro').forEach(f=>f.addEventListener('click',()=>{categoria=f.dataset.f;
+document.querySelectorAll('.filtro').forEach(x=>x.classList.toggle('ativo',x===f));aplicar();}));
+</script></body></html>
