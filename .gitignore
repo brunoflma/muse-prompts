@@ -1,0 +1,4 @@
+.filtro-denylist.local
+card-*.png
+prova-perfil/
+__pycache__/
